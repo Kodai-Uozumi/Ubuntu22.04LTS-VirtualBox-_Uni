@@ -1,0 +1,16 @@
+#include <stdio.h>
+struct w_tag{
+  double a;
+  double b;
+} x, y, z;
+int main(void)
+{
+  scanf("%f", &x.a);
+  scanf("%f", &x.b);
+  scanf("%f", &y.a);
+  scanf("%f", &y.b);
+  z.a = x.a * y.a - x.b * y.b;
+  z.b = x.a * y.b + x.b * y.a;
+  printf("%.f %.f\n", z.a, z.b);
+  return(0);
+}

@@ -1,0 +1,10 @@
+#include <stdio.h>
+int main(void)
+{
+  char date1, date2;
+  date1 = 'a';
+  date2 = 'b';
+  printf("%c %c\n", date1, date2);
+  printf("%p %p\n", &date1, &date2);
+  return(0);
+}

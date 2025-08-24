@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct{
+  int code;
+  int suryo;
+} z;
+int main(int argc, char *argv[])
+{
+  FILE *fp1, *fp2, *fp3;
+  z zd1, zd2;
+  int i = 1000;
+  if(argc != 4) exit(1);
+  if((fp1 = fopen(argv[1], "r")) == NULL){
+    exit(1);
+  }
+  if((fp2 = fopen(argv[2], "r")) == NULL){
+    exit(1);
+  }
+  if((fp3 = fopen(argv[3], "w")) == NULL){
+    exit(1);
+  }
+  fscanf(fp1, "%d", &zd1.code);
+  fscanf(fp1, "%d", &zd1.suryo);
+  fscanf(fp2, "%d", &zd2.code);
+  fscanf(fp2, "%d", &zd2.suryo);
+  while(i--){
+    if(zd1.code == zd2.code){
+      fprintf(fp3, "%d %d\n", zd1.code, zd1.suryo + zd2.suryo);
+      if(fscanf(fp1, "%d", &zd1.code) == EOF){
+	while((fscanf(fp2, "%d", &zd2.code) != EOF) && (fscanf(fp2,"%d", &zd2.suryo) != EOF)){
+	  fprintf(fp3, "%d %d\n", zd2.code, zd2.suryo);
+	}
+	break;
+      }
+      if(fscanf(fp2, "%d", &zd2.code) == EOF){
+	while((fscanf(fp1, "%d", &zd1.code) != EOF) && (fscanf(fp1, "%d", &zd1.suryo) != EOF)){
+	  fprintf(fp3, "%d %d\n", zd1.code, zd1.suryo);
+	}
+	break;
+      }
+      fscanf(fp1, "%d", &zd1.suryo);
+      fscanf(fp2, "%d", &zd2.suryo);
+    }
+    else if(zd1.code > zd2.code){
+      fprintf(fp3, "%d %d\n", zd2.code, zd2.suryo);
+      if(fscanf(fp2, "%d", &zd2.code) == EOF){
+	fprintf(fp3, "%d %d\n", zd1.code, zd1.suryo);
+	while((fscanf(fp1, "%d", &zd1.code) != EOF) && (fscanf(fp1, "%d", &zd1.suryo) != EOF)){
+	  fprintf(fp3, "%d %d\n", zd1.code, zd1.suryo);
+	}
+	break;
+      }
+      fscanf(fp2, "%d", &zd2.suryo);
+    }
+    else{
+      fprintf(fp3, "%d %d\n", zd1.code, zd1.suryo);
+      if(fscanf(fp1, "%d", &zd1.code) == EOF){
+	fprintf(fp3, "%d %d\n", zd2.code, zd2.suryo);
+	while((fscanf(fp2, "%d", &zd2.code) != EOF) && (fscanf(fp2, "%d", &zd2.suryo) != EOF)){
+	  fprintf(fp3, "%d %d\n", zd2.code, zd2.suryo);
+	}
+	break;
+      }
+      fscanf(fp1, "%d", &zd1.suryo);
+    }
+  }
+  fclose(fp1);
+  fclose(fp2);
+  fclose(fp3);
+  return(0);
+}
+    

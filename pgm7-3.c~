@@ -1,0 +1,7 @@
+#include <stdio.h>
+#define NUMBER 5
+int main(void)
+{
+  int i, max, min;
+  double taiju[NUMBER];
+  puts("体重を入力してください。

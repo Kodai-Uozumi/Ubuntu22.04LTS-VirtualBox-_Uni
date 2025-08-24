@@ -1,0 +1,21 @@
+#include <stdio.h>
+int main(void)
+{
+  int fibo0 = 0, fibo1 = 1, fibon, n, cnt = 0, i;
+  scanf("%d", &n);
+  if(n > 1){
+    for(i = 1; i < n; i++){
+      fibon = fibo0 + fibo1;
+      fibo0 = fibo1;
+      fibo1 = fibon;
+      cnt++;
+    }
+    printf("F=%d\n, 加算回数", fibon);
+  }
+  else if(n == 1){
+    printf("F=%d\n", fibo1);
+  }
+  else{
+    printf("F=%d\n", fibo0);
+  }
+}

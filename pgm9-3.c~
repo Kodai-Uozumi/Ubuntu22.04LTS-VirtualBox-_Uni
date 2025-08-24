@@ -1,0 +1,20 @@
+#include <stdio.h>
+void rev_intary(int vc[], int no)
+{
+  int i;
+  for(i = 0; i <= no; i++){
+    vc[i] = vc[no - i];
+    printf("vx[%d]:%d\n", i,
+}
+int main(void)
+{
+  int vc[];
+  int i, a;
+  printf("要素数no=");
+  scanf("%d", &a);
+  for(i = 0; i <= a; i++){
+    printf("vx[%d]:", i);
+    scanf("%d", &vc[i]);
+  }
+  puts("逆順にします。");
+  

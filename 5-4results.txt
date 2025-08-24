@@ -1,0 +1,31 @@
+$ cat zaiko.txt
+0001 1000
+0002   20
+$ cat nyuko.txt
+0001 2000
+1000 2000
+$ gcc -Wall -pedantic -o 5-4 5-4.c
+$ ./5-4 zaiko.txt nyuko.txt zaiko_new.txt
+$ cat zaiko_new.txt
+   1 3000
+   2   20
+1000 2000
+$ ./5-4 zaiko2.txt nyuko2.txt zaiko_new2.txt
+$ cat zaiko_new2.txt
+   1   19
+   9    0
+  13   13
+  29   24
+  48   15
+  52    6
+  70    7
+  74   39
+ 142   22
+ 149   21
+ 203    8
+ 226    1
+ 326   44
+1129   36
+1802    7
+2207    9
+

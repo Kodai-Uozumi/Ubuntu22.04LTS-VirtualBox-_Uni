@@ -1,0 +1,19 @@
+#include <stdio.h>
+#define NUMBER 7
+int main(void)
+{
+  int i;
+  int vx[NUMBER], a;
+  for(i = 0; i < NUMBER; i++){
+    printf("vx[%d]:", i);
+    scanf("%d", &vx[i]);
+    a = vx[i];
+    printf("vx[%d]=%d\
+  }
+  for(i = 0; i < 5; i++){
+    if(i < 
+    vx[i] = vx[6 - i];
+    printf("vx[%d]=%d\n", i, vx[i]);
+  }
+  return (0);
+}

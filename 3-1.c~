@@ -1,0 +1,14 @@
+#include <stdio.h>
+int main(void)
+{
+  char date[127], *ptr;
+  int a = 0;
+  ptr = date;
+  scanf("%s", ptr);
+  while(*ptr){
+    a = a + 1;
+  }
+  printf("%d\n", a);
+  return(0);
+}
+  

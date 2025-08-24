@@ -1,0 +1,36 @@
+::::::::::::::
+6-3.c
+::::::::::::::
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int main(int argc, char *argv[])
+{
+  FILE *in, *out; /**/
+  char outf[16] = "outf.txt";
+  int a, i;
+  if((out = fopen(outf, "w")) == NULL){ /**/
+    fprintf(stderr, "エラー:ファイル%sをオープンできません。\n", outf); /**/
+    exit(1); /**/
+  }
+  out = stdout; /**/
+  for(i = 1; i < argc; i++){
+    if(strcmp(argv[i], "-") == 0){
+      in = stdin; /**/
+    }
+    else if((in = fopen(argv[i], "r")) == NULL){ /**/
+      fprintf(stderr, "エラー:ファイル%sをオープンできません。\n", argv[i]); /**/
+      exit(1); /**/
+    }
+    while((a = fgetc(in)) != EOF){ /**/
+      fputc(a, out); /**/
+    }
+    fclose(in); /**/
+  }
+  fclose(out); /**/
+  return(0);
+}
+::::::::::::::
+tamesi
+::::::::::::::
+工夫

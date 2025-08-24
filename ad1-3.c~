@@ -1,0 +1,11 @@
+int F[100]; // 計算履歴格納用配列：大域変数
+#define UNEVALUATED -1 // 未評価（未定義）フラグ
+main()
+{ int i, n;
+for (i = 0; i < 100; i++) F[i] = UNEVALUATED; // 履歴配列の初期化
+scanf("%d",&n);
+if (n >= 0) printf("F=%d\n", fib(n));
+}
+int fibo(int n) // フィボナッチ数を求める再帰関数
+{ if (F[n] != UNEVALUATED) return F[n]; // 求値済みならば直ちに戻る
+if (n == 0) return F[0] = 0; // F[0] に値 0 を格納しその値を返す

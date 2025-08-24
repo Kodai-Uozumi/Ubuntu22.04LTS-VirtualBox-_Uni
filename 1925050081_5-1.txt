@@ -1,0 +1,45 @@
+::::::::::::::
+5-1.c
+::::::::::::::
+#include <stdio.h>
+#include <stdlib.h>
+int main(void)
+{
+  FILE *in, *out; /**/
+  char inf[16] = "inf.txt", outf[16] = "outf.txt";
+  int a, b = 0, i = 0;
+  if((in = fopen(inf, "r")) == NULL){ /**/
+    exit(1); /**/
+  }
+  if((out = fopen(outf, "w")) == NULL){ /**/
+    exit(1); /**/
+  }
+  while(fscanf(in, "%d", &a) != EOF){ /**/
+    b = a + b;
+    i = i + 1;
+  }
+  fprintf(out, "%d\n", b / i); /**/
+  fclose(in); /**/
+  fclose(out); /**/
+  return(0);
+}
+::::::::::::::
+5-1results.txt
+::::::::::::::
+$ gcc -Wall -pedantic -o 5-1 5-1.c
+$ ./5-1
+$ more outf.txt
+2
+
+::::::::::::::
+inf.txt
+::::::::::::::
+1 2 3
+::::::::::::::
+outf.txt
+::::::::::::::
+2
+::::::::::::::
+5-1consideration.txt
+::::::::::::::
+教科書やノートと同じように、ファイルは開いたり閉じたりする必要があると知り、今まであまり馴染みがないから猶更忘れないようにしなければならないと思った。

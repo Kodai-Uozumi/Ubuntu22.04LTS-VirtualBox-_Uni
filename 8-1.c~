@@ -1,0 +1,27 @@
+#include <stdio.h>
+#define N 3
+typedef struct{
+  char n[10]; /*名前*/
+  char a[20]; /*住所*/
+  double phone; /*電話番号*/
+} p; /*個人データ型*/
+int main(int argc, char *argv[])
+{
+  p pd[N] = {{"Asan", "Fcity", 123},
+	     {"Bsan", "Gcity", 456},
+	     {"Csan", "Hcity", 789}},
+    *pdp;
+  int i;
+  pdp = pd;
+  while
+  for(i = 0; i < N; i++){
+    if(argv[1] + 0 == pdp->n + 0){
+      printf("%s\n", pdp->a);
+      printf("%.0f\n", pdp->phone);
+    }
+    printf("%c\n", *(argv[1] + 1));
+    printf("%c\n", *(pdp->n + 1));
+    pdp++;
+  }
+  return(0);
+}

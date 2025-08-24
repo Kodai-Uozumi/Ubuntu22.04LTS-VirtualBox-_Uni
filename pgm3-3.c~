@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int main(void)
+{
+  int n1, n2, n3;
+  
+  puts("seisuuwo3tsunyuuryokushitekudasai");
+
+  printf("1banmeha");
+  scanf("%d", &n1);
+  printf("2banmeha");
+  scanf("%d", &n2);
+  prntf("3banmeha");
+  scanf("%d", &n3);
+
+  

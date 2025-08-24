@@ -1,0 +1,5 @@
+$ gcc -Wall -pedantic -o 5-1 5-1.c
+$ ./5-1
+$ more outf.txt
+2
+

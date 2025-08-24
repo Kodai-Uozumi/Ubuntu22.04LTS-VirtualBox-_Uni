@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int main(void)
+{
+  int no;
+
+  printf("seisuuwonyuuryokushitekudasai:");
+  scanf("%d", &no);
+
+  printf("sonokazuni10wokuwaerutono + 10 = %d\n", no + 10);
+
+  return (0);
+}

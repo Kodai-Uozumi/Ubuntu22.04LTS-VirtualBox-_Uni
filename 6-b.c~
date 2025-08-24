@@ -1,0 +1,9 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int main(int argc, char *argv[])
+{
+  FILE *fp1, *fp2;
+  int val;
+  if(argc != 3) exit(1);
+  if(strcmp(argv[1], "-")

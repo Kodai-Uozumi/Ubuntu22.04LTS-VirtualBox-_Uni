@@ -1,0 +1,4 @@
+$ gcc -Wall -pedantic -o 8-1 8-1.c
+$ ./8-1 Asan
+Fcity
+123
